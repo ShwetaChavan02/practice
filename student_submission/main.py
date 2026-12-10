@@ -1,35 +1,45 @@
-from fastapi import FastAPI
+
+from fastapi import FastAPI  # type: ignore[import-not-found]
+from starlette.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+class calciinput(BaseModel):
+    a: int
+    b: int
+
+
 @app.get("/")
 def greet():
-    return {
-        "result": "everything is fine"
-    }
+    return {"result": "Everything is fine"}
+
 
 @app.post("/add")
-def add(a: int, b: int):
-    return {
-        "addition": a + b
-    }
+def add(input_data: calciinput):
+    return {"result": input_data.a + input_data.b}
+
 
 @app.post("/multiply")
-def multiply(a: int, b: int):
-    return {
-        "multiplication": a * b
-    }
+def multiply(input_data: calciinput):
+    return {"result": input_data.a * input_data.b}
 
 
 @app.post("/divide")
-def divide(a: int, b: int):
-    return {
-        "division": a / b
-    }
+def divide(input_data: calciinput):
+    if input_data.b == 0:
+        return {"error": "Cannot divide by zero"}
+
+    return {"result": input_data.a / input_data.b}
 
 
 @app.post("/subtract")
-def subtract(a: int, b: int):
-    return {
-        "subtraction": a - b
-    }
+def subtract(input_data: calciinput):
+    return {"result": input_data.a - input_data.b}
