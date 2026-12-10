@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI  # type: ignore[import-not-found]
-from starlette.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware  # type: ignore[import-not-found]
+from pydantic import BaseModel  # type: ignore[import-not-found]
 
 app = FastAPI()
 
