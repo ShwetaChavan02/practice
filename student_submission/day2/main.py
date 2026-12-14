@@ -1,6 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI  # pyright: ignore[reportMissingImports]
 import mysql.connector  # pyright:ignore[reportMissingImports]
-from pydantic import BaseModel
+from pydantic import BaseModel  # pyright: ignore[reportMissingImports]
 app = FastAPI()
 
 # api for checking if the api is working or not
@@ -43,13 +43,28 @@ def create_teachers(teacher: TeacherCreate):
         "message": "Teacher inserted successfully"
     }
 
-# API endpoint to get all teachers from database
-# fetches data inserted into database using postman
-# to run: go to web server , paste url/apiname
-@app.get("/teachers")
-def get_teachers():
-    cursor = connection.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM teachers")
-    teachers = cursor.fetchall()
+# API endpoint to update a teacher in the database
+# go to postman, select PUT method, paste url, 
+# enter teacher_id in url, and provide updated teacher details in request body  
+# example query for update teacher details in postman
+# {
+#     "id": "5",
+#     "name": "Prathamesh",
+#     "subject": "MCA"
+# }
+@app.put("/teachers/{teacher_id}")
+def update_teachers(teacher_id: str, teacher: TeacherCreate):
+    cursor = connection.cursor()
+    query = """
+    UPDATE teachers 
+    SET name = %s, subject = %s 
+    WHERE id = %s
+    """
+    values = (teacher.name, teacher.subject, teacher_id)
+    cursor.execute(query, values)
+    connection.commit()
     cursor.close()
-    return teachers
+    return {
+        "message": "Teacher updated successfully"
+    }
+    
