@@ -1,8 +1,7 @@
-
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-import mysql.connector
-import bcrypt
+from fastapi import FastAPI, HTTPException  # type: ignore[reportMissingImports]
+from pydantic import BaseModel  # type: ignore[reportMissingImports]
+import mysql.connector  # type: ignore[reportMissingImports]
+import bcrypt  # type: ignore[reportMissingImports]
 
 app = FastAPI()
 
